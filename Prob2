@@ -1,0 +1,35 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace FirstCSOop
+{
+    public class Problem2
+    {
+        public static IEnumerable<int> myFilter(IEnumerable<int> input)
+        {
+            return input
+                .Where(x => !(x < 42 && x % 6 == 0))  // Remove multiples of 6 less than 42
+                .Select(x => x * x)                   // Square each number
+                .Where(square => square % 2 == 0);    // Keep only even squares
+        }
+    }
+
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Random rnd = new Random();
+            var listForProblem = Enumerable.Range(1, 100).Select(i => rnd.Next() % 101);
+            var answer = Problem2.myFilter(listForProblem);
+            Console.WriteLine("--- Filtered Output (Problem2) ---");
+            foreach (int i in answer)
+            {
+                Console.WriteLine(i);
+            }
+
+            Console.WriteLine("\nPress any key to exit...");
+            Console.ReadKey();
+        }
+    }
+}
